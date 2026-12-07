@@ -16,8 +16,6 @@ concurrency:
 
 jobs:
   deploy:
-    # Explicit opt-in after visibility and content review.
-    if: ${{ vars.PUBLISH_PAGES == 'true' }}
     name: Deploy to GitHub Pages
     runs-on: ubuntu-22.04
     environment:

@@ -29,4 +29,4 @@ python3 -m http.server 8000
 
 ## 发布
 
-参考 `ai-native-ensemble`：使用 GitHub Actions 将 `prototype/` 发布至 GitHub Pages，main 更新自动部署，亦可手动执行。为避免未经确认公开内部架构，默认不启用发布；完成内容审查和 Pages 可见性确认后，按部署文档开启 `PUBLISH_PAGES`。
+参考 `ai-native-ensemble`：使用 GitHub Actions 将 `prototype/` 发布至 GitHub Pages，main 更新自动部署，亦可手动执行。公开仓库已启用自动部署工作流，无需额外变量。首次发布须在 Settings → Pages 将 Source 设为 GitHub Actions。
