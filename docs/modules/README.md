@@ -18,3 +18,9 @@
 - [在线语义层、Registry / Resolver / MCP](../../prototype/engineering/semantic-runtime.html)
 
 运行时不能相信模型自报身份，所有执行、数据集引用、缓存及导出按可信权限复核。语义发布版本与实际可用性/撤销分离。
+
+## 环境与验证工程（V4.1）
+
+验证不作为独立 Agent，而作为知识生产、语义解析、数据执行、业务交付、治理反馈和模型退役的显式契约。统一证据引用、检查状态、责任方、来源与局限，区分 not_run、fail、pass。不可将未运行检查视为通过。权限不明必须关闭访问。业务结论可包含假设，但事实与推断须区分。
+
+[详细验证契约](verification.md) · [交互实验](../../prototype/engineering/verification.html)。

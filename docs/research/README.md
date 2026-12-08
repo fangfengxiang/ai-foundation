@@ -15,3 +15,12 @@
 | [OpenTelemetry](https://opentelemetry.io/docs/concepts/signals/traces/) / [OpenLineage](https://openlineage.io/docs/) | Trace 及运行血缘 | 从真实证据定位责任与变更影响 |
 
 这些链接作为机制学习资料，不表示已完成当前版本接口与生产性能验证。
+
+## 自主智能与可信环境（2026-12 复盘）
+
+- [Manus 张涛北大分享整理稿](https://blog.hyperindex.org/manus-zhang-tao-ai-era-product-design-pku-talk/)（第三方整理，2026-11-18 发布）：目标导向、自主规划行动、面向模型能力进化及适时放弃旧形态。
+- [Manus 官方上下文工程](https://manus.im/blog/Context-Engineering-for-AI-Agents-Lessons-from-Building-Manus)（季逸超，2025-07-18）：稳定上下文、工具管理、外部状态、保留失败反馈。
+- [Lauren Tan: All Code Is Slop (Except Mine)](https://ai.engineer/code/2026/talks/lauren-tan)（会议官方资料，2026-11-11）：优先改造代码库、接口及可执行约束，随后验证，文字规则处理难以编码的判断。
+- [Lauren Tan 9 月演讲中文整理](https://blog.hyperindex.org/poteto-2000-prs-a-month-trust-agents/)（第三方翻译）：可信环境、Feature Map、可复用 CLI 与验证能力、清理反模式。
+
+AI Foundation 的四类环境、证据契约、重复失败回归及辅助组件退役门禁为本项目的综合推导，并非上述演讲原话或独立性能对标。不能把演讲披露的内部指标当成我们项目的实际效果。
