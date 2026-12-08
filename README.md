@@ -1,4 +1,4 @@
-# AI Native Intelligence · 企业业务智能基础设施
+# AI Foundation · 企业业务智能基础设施
 
 > 让企业知识可认知、数据可理解、事实可获取、执行可信任、专业推理可释放。
 
@@ -16,7 +16,7 @@
 - [生产治理](prototype/governance/index.html)
 - [完整建设路线](prototype/implementation/index.html)
 
-在线站点（仓库更名后以 Settings → Pages 返回地址为准）：https://fangfengxiang.github.io/ai-native-data-agent/
+在线站点：https://fangfengxiang.github.io/ai-foundation/
 
 ## 工程知识
 
@@ -33,4 +33,4 @@
 
 `node tests/site-check.mjs` 可执行链接、脚本语法、页面结构检查。
 
-状态：候选架构及学习原型，匿名化模拟，不是生产系统。现有数据、权限、接口、指标口径及实际 Trace 待验证。历史 Git 提交仍然保留。计划更名为 `ai-native-intelligence`，仓库设置需由有权限的用户完成。
+状态：候选架构及学习原型，匿名化模拟，不是生产系统。现有数据、权限、接口、指标口径及实际 Trace 待验证。历史 Git 提交仍然保留。仓库已正式更名为 `ai-foundation`，保留原 Git 历史。
