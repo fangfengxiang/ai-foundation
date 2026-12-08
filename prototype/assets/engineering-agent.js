@@ -1,0 +1,12 @@
+const p13Scenarios=[
+{n:'机构 A · 首次输入',ctx:'首次对话，无历史任务',request:{entity:'unit.demo.unit_a',intent:null,status:'needs_intent'},action:'识别唯一机构（假设），询问想了解什么，不调用数据工具。'},
+{n:'机构 A · 延续上轮收入查询',ctx:'上一轮已确认示例机构 B 2026-11 经营收入',request:{entity:'unit.demo.unit_a',metric:'operation.received_amount',period:'2026-11',intent:'query',status:'ready'},action:'只替换机构；保留已确认指标及时间，服务端重新授权。'},
+{n:'诊断本机构 · 无可信机构',ctx:'user-context 没有默认机构',request:{intent:'diagnose',entity:null,status:'needs_entity'},action:'回问机构，不查询 身份查询接口 或数据库猜测。'},
+{n:'本机构上月收入 · 身份已确认',ctx:'可信身份绑定示例机构，经营收入存在认证默认',request:{entity:'unit.demo.a',metric:'operation.received_amount',period:'2026-11',status:'ready'},action:'快速路径，按授权机构查询。'},
+{n:'机构 A收入为什么下降',ctx:'已确认 11 月较 10 月下降',request:{entity:'unit.demo.unit_a',metric:'operation.received_amount',intent:'diagnose_change',period:'2026-11',comparison:'2026-10',status:'needs_plan'},action:'领域 Skill 形成诊断框架；批量查询贡献数据，不能把相关性当因果。'},
+{n:'集团9月经营诊断',ctx:'业务 Agent 当前仅支持机构级诊断',request:{intent:'diagnose',scope:'group',period:'2026-09',status:'out_of_scope'},action:'说明边界，不强行启动机构诊断；不调用数据工具。'},
+{n:'昨天营业收入',ctx:'已确认机构和经营口径；可信日期示意 2026-12-08',request:{intent:'query',entity:'unit.demo.a',period:{start:'2026-12-07',end:'2026-12-08'},status:'ready'},action:'日查询不自动补同比环比；三段式中仅提供必要说明。'}
+];
+options('p13Scenario',p13Scenarios,i=>{let x=p13Scenarios[i];$('p13ScenarioOut').innerHTML='<p><b>上下文：</b>'+esc(x.ctx)+'</p>'+code(x.request)+'<div class="note"><b>处理：</b>'+esc(x.action)+'</div>'});
+function p13Batch(){const num=(id,min,max)=>Math.min(max,Math.max(min,Number($(id).value)||min));let n=Math.floor(num('p13N',1,30)),c=Math.floor(num('p13C',1,30)),t=num('p13T',1,60),o=num('p13O',0,30),serial=n*(t+o),batch=Math.ceil(n/c)*t+o;$('p13BatchOut').innerHTML='<div class="grid"><div class="panel"><small>逐次串行（秒）</small><div class="kpi">'+serial.toFixed(1)+'</div></div><div class="panel"><small>一次批量提交（秒）</small><div class="kpi">'+batch.toFixed(1)+'</div></div></div><div class="barrow"><span>串行</span><div class="bartrack"><div class="bar db" style="width:100%"></div></div><span>'+serial.toFixed(1)+'</span></div><div class="barrow"><span>批量</span><div class="bartrack"><div class="bar sem" style="width:'+100*batch/serial+'%"></div></div><span>'+batch.toFixed(1)+'</span></div>'}
+['p13N','p13C','p13T','p13O'].forEach(id=>$(id).addEventListener('input',p13Batch));p13Batch();

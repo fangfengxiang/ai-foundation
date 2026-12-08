@@ -1,0 +1,1 @@
+const h=location.hash.slice(1);if(h&&SITE_ROUTES[h])location.replace(SITE_ROOT+SITE_ROUTES[h]);

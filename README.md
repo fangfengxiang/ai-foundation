@@ -1,38 +1,36 @@
-# Enterprise Intelligence Infrastructure · 企业业务智能基础设施
+# AI Native Intelligence · 企业业务智能基础设施
 
-**让企业知识可认知、数据可理解、事实可获取、执行可信任、专业推理可释放。**
+> 让企业知识可认知、数据可理解、事实可获取、执行可信任、专业推理可释放。
 
-本仓库保留原名称 `ai-native-data-agent` 作为链接兼容，但不以独立 Data Agent 为建设目标。业务 Agent 可直接使用语义与数据工具；Data Skill、独立代理及专用路由是可选的能力组装方式。随模型能力增强，辅助组件应能够渐进简化。
+这是一个面向任何业务 Agent 的长期建设蓝图与工程知识库，不是独立 Data Agent 产品。默认业务 Agent 直接使用企业知识、语义及数据工具；Data Skill、独立代理、路由均按实际收益可选。以真实业务问题和可验证结果推动由简单到完备的建设。
 
-## 在线建设蓝图
+## V4.0 · 全面重构
 
-- [在线 V3.0 交互蓝图](https://fangfengxiang.github.io/ai-native-data-agent/)（18 章）
-- [15 完整目标架构](https://fangfengxiang.github.io/ai-native-data-agent/#future-vision)
-- [16 模块设计与实施契约](https://fangfengxiang.github.io/ai-native-data-agent/#module-build)
-- [17 渐进演进与建设路线](https://fangfengxiang.github.io/ai-native-data-agent/#evolution-plan)
-- [18 长期治理与工程验收](https://fangfengxiang.github.io/ai-native-data-agent/#knowledge-governance)
+从不断追加章节的单页设计，重组为独立主题、统一导航、共享资源及按页加载的交互实验。旧入口保留兼容，Git 历史保留。
 
-## 专题材料
+- [打开蓝图首页](prototype/index.html)
+- [认知学习](prototype/learning/index.html) · [计算与费曼测验](prototype/learning/practice.html)
+- [架构规划](prototype/architecture/index.html)
+- [核心模块](prototype/engineering/index.html) · [Agent 工程](prototype/engineering/agent.html) · [Data Runtime](prototype/engineering/data-tools.html) · [语义仓库与编译](prototype/engineering/semantic-repository.html) · [在线语义层](prototype/engineering/semantic-runtime.html)
+- [应用实验](prototype/laboratory/index.html)
+- [生产治理](prototype/governance/index.html)
+- [完整建设路线](prototype/implementation/index.html)
 
-- [愿景与架构规划](prototype/semantic-architecture.html)
-- [理念与交互学习](prototype/semantic-learning.html)
-- [实施与生产问题排障](prototype/semantic-implementation.html)
-- [Data Runtime 早期设计（历史参考）](prototype/data-runtime-blueprint.html)
-- [总体设计与工程取舍](docs/design.md)
-- [部署说明](docs/deployment.md) · [更新记录](CHANGELOG.md)
+在线站点（仓库更名后以 Settings → Pages 返回地址为准）：https://fangfengxiang.github.io/ai-native-data-agent/
 
-## 建设路径
+## 工程知识
 
-P0 真实问题与基线 → P1 最小标准问数闭环 → P2 复杂查询与确定性执行 → P3 独立语义资产、编译与在线服务 → P4 多域治理及标准互操作 → P5 模型增强后逐步简化辅助组件。
+- [愿景与设计宪法](docs/vision/README.md)
+- [知识与业界机制](docs/foundations/README.md) · [研究参考](docs/research/README.md)
+- [架构决策](docs/architecture/README.md)
+- [模块设计契约](docs/modules/README.md)
+- [建设与验收](docs/implementation/README.md) · [生产治理](docs/governance/README.md)
+- [总体设计](docs/design.md) · [部署说明](docs/deployment.md) · [变更记录](CHANGELOG.md)
 
-逻辑能力不等于独立服务。复用现有业务系统、指标、数仓、身份、质量和监控能力，必要时再新增模块。
+## 本地使用与发布
 
-## 本地打开
+在仓库根目录运行 `python3 -m http.server 8000`，打开 http://localhost:8000/prototype/ 。也可直接打开本地首页。纯静态页面，无运行时外部依赖。GitHub Actions 校验静态结构后发布 prototype 目录；更新 main 自动部署。
 
-浏览器直接打开 `prototype/index.html`，或运行 `python3 -m http.server 8000`，访问 http://localhost:8000/prototype/ 。无需依赖。
+`node tests/site-check.mjs` 可执行链接、脚本语法、页面结构检查。
 
-## 发布及状态
-
-GitHub Actions 将 `prototype/` 自动部署至 Pages。首次需配置 Pages Source 为 GitHub Actions；无需额外发布变量。
-
-公开站点采用匿名化通用示例。当前为设计、学习和工程实施参考原型，不是生产业务系统。所有模拟结果及接口均待真实数据、权限、版本与 Trace 验证。现行文件的匿名化不代表 Git 历史已经清理。
+状态：候选架构及学习原型，匿名化模拟，不是生产系统。现有数据、权限、接口、指标口径及实际 Trace 待验证。历史 Git 提交仍然保留。计划更名为 `ai-native-intelligence`，仓库设置需由有权限的用户完成。

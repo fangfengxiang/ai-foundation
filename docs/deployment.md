@@ -1,16 +1,9 @@
-# 演示站点发布
+# GitHub Pages 部署
 
-参考 [ai-native-ensemble](https://github.com/fangfengxiang/ai-native-ensemble) 的静态站点发布方式。只发布 `prototype/`，不发布 `docs/` 等目录。无需构建步骤。
+保持已验证的 Pages 部署方式：main 自动发布，artifact 名称包含 run_id 与 run_attempt。只发布 prototype 目录；先执行 `node tests/site-check.mjs`。
 
-## 首次配置
+仓库更名建议：`ai-native-intelligence`。GitHub 仓库设置完成更名后，检查 Settings → Pages Source 为 GitHub Actions，并重新运行 Deploy。实际站点 URL 以部署输出为准；不要假定旧 Pages 地址自动重定向。源码全部使用相对站内链接，不依赖仓库名。
 
-1. 建议先建立私有仓库，确认所有文件可以对预期受众公开。GitHub Pages 的站点可见性可能与源码仓库不同，请按账户方案和组织政策核查。
-2. 在 Settings → Pages → Build and deployment 将 Source 设为 **GitHub Actions**（需账户支持 Pages）。
-3. 在 Actions → Deploy → Run workflow 手动触发首次发布。之后 main 更新自动部署。
-4. 检查 Actions 中实际部署输出以及 Pages 地址。默认公开项目站点地址通常为 `https://fangfengxiang.github.io/ai-native-data-agent/`，以实际部署返回为准。
+本地访问：仓库根目录 `python3 -m http.server 8000`，打开 http://localhost:8000/prototype/ 。
 
-每次工作流及重跑使用独立 artifact 名称（run ID + attempt），避免历史同名 artifact 冲突。无需设置额外发布变量。
-
-## 本地预览
-
-`python3 -m http.server 8000`，访问 `http://localhost:8000/prototype/`。
+旧 HTML 入口与首页主要 hash 锚点迁移到新主题页面。V4.0 是学习与设计原型，未接入生产数据。

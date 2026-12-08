@@ -23,6 +23,8 @@ jobs:
       url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v4
+      - name: Validate static site
+        run: node tests/site-check.mjs
       - name: Upload HTML prototype
         uses: actions/upload-pages-artifact@v4
         with:
